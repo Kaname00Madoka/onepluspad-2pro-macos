@@ -743,7 +743,10 @@ super_last_lba = 3617585
 [[variants]]
 name = "opd2409"
 product = "OPPO Pad 4 Pro"
-project_ids = ["24924"]
+# A 512 GB OPD2413 ends its stock super at this sector: the end follows the storage size, not the model. A unit
+# of this size was verified to report 24926; 24976 is the same hardware with the global OxygenOS build, so by
+# the note above the variants both IDs are accepted wherever the GPT says OPD2409.
+project_ids = ["24924", "24926", "24976"]
 super_last_lba = 3643623
 
 # Community port, not verified by the maintainer: super from OPD2415_EDL.zip IMAGES/rawprogram0.xml, confirmed on the

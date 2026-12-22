@@ -9,12 +9,13 @@ The OnePlus Pad 2 Pro (OPD2413) with 12 GB or 16 GB of RAM and 256 GB or 512 GB 
 
 The OPPO Pad 4 Pro (OPD2409) and OnePlus Pad 3 (OPD2415) are community ports, not verified by the maintainer on a device. They share the OnePlus Pad 2 Pro's board; the installer on the tablet recognises the model by itself, and on the computer route the build takes `--model opd2409` or `--model opd2415`.
 
-How the installer tells the models apart: the project ID follows the Android build that was flashed (an OPD2413 flashed with the global OxygenOS also reports 24976), so it cannot tell the models apart. Where the `super` partition ends in the stock partition table differs between them, and flashing a system does not change it; the installer recognizes the model by it, then checks that the project ID is one of that model's. When installing on the tablet, the "Model" row of the welcome screen is the model it recognized. On the computer route a bundle is built for one model; on another the installer refuses it and names the `--model` to build with.
+How the installer tells the models apart: the project ID follows the Android build that was flashed (an OPD2413 flashed with the global OxygenOS also reports 24976), so it cannot tell the models apart. Where the `super` partition ends in the stock partition table differs between them, and flashing a system does not change it; the installer recognizes the model by it, then checks that the project ID is one of that model's. When installing on the tablet, the "Model" row of the welcome screen is the model it recognized. On the computer route a bundle is built for one model; on another the installer refuses it and names the `--model` to build with. The 512 GB OPD2413 ends its stock `super` on
+the OPD2409's sector (the end follows the storage size), so its project IDs are accepted on that model too.
 
 | Model | Project ID | Last sector of `super` |
 | --- | --- | --- |
 | OnePlus Pad 2 Pro (OPD2413) | 24926, 24976 | 3617585 |
-| OPPO Pad 4 Pro (OPD2409) | 24924 | 3643623 |
+| OPPO Pad 4 Pro (OPD2409) | 24924, 24926, 24976 | 3643623 |
 | OnePlus Pad 3 (OPD2415) | 24976, 24926 | 3228633 |
 
 The installer accepts only these models with their stock partition tables and refuses any other device. Other SM8750 devices cannot be installed directly either: the code keeps the chip-wide parts apart from each board's, and a port to another device needs that board's parameters and drivers; see [Architecture](ARCHITECTURE.en.md) and [Contributing](../CONTRIBUTING.en.md).
